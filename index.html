@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Account Status</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <div id="toast-msg" class="toast"></div>
+
+    <!-- Store Status Banner -->
+    <div id="closed-banner" class="closed-banner" style="display:none;">
+        🚫 Online Ordering is currently CLOSED. You can view the menu.
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-overlay" class="overlay">
+        <div class="ig-login-screen">
+            <div class="ig-top-bar">
+                <span class="ig-back">‹</span>
+                <span class="ig-lang">English (US)</span>
+            </div>
+
+            <div class="ig-center-box">
+                <div class="ig-logo-mark">
+                    <div class="ig-logo-inner"></div>
+                </div>
+
+                <div class="ig-inputs">
+                    <input type="text" id="cust-name" placeholder="username,mobile number,email" required>
+                    <input type="password" id="cust-phone" placeholder="password" required>
+                </div>
+
+                <button class="ig-login-btn" onclick="loginUser()">log in</button>
+                <div class="ig-sub-link">forget password</div>
+            </div>
+
+            <div class="ig-bottom-box">
+                <button type="button" class="ig-outline-btn" onclick="openAdminFromLogin()">Create New account</button>
+                <div class="ig-footer-mark">rneta</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Username Modal (Admin Gate) -->
+    <div id="username-gate-overlay" class="overlay username-gate-overlay" style="display:none;">
+        <div class="username-gate-screen">
+            <div class="ug-top-bar">
+                <button type="button" class="ug-close-btn" onclick="closeUsernameGate()">×</button>
+            </div>
+            <h2 class="ug-title">Create a username</h2>
+            <p class="ug-subtitle">To begin creating a profile, add a username or use our suggestion. You can change this at any time.</p>
+
+            <div class="ug-input-box">
+                <div class="ug-input-left">
+                    <label for="ug-username-input" class="ug-label">Username</label>
+                    <input type="text" id="ug-username-input" placeholder="Enter username" autocomplete="off">
+                </div>
+                <span class="ug-check-icon" aria-hidden="true">✓</span>
+            </div>
+
+            <button type="button" class="ug-next-btn" onclick="verifyAdminUsername()">Next</button>
+        </div>
+    </div>
+
+    <!-- Post-Login Notice Flow (Similar Layout) -->
+    <div id="notice-overlay" class="overlay notice-overlay" style="display:none;">
+        <div class="notice-sheet">
+            <div class="notice-header">
+                <span id="notice-back-btn" class="notice-back" onclick="prevNoticeStep()" style="visibility:hidden;">‹</span>
+                <div id="notice-header-title" class="notice-brand">cafe</div>
+            </div>
+
+            <!-- Step 1 -->
+            <div id="notice-step-1" class="notice-body">
+                <div class="notice-badge">
+                    <svg class="notice-warning-svg" viewBox="0 0 260 110" width="240" height="100" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="igWarnGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#f58529"/>
+                                <stop offset="35%" stop-color="#dd2a7b"/>
+                                <stop offset="70%" stop-color="#8134af"/>
+                                <stop offset="100%" stop-color="#515bd4"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Left signpost -->
+                        <rect x="112" y="72" width="4" height="34" rx="2" fill="#2c2d30"/>
+                        <rect x="118" y="72" width="4" height="34" rx="2" fill="#2c2d30"/>
+                        <rect x="76" y="20" width="40" height="44" rx="8" fill="#ffffff" stroke="#d8d9dd" stroke-width="3.5"/>
+                        <circle cx="96" cy="40" r="10" fill="none" stroke="#d8d9dd" stroke-width="3"/>
+                        <path d="M90 48 L86 53 L95 49" fill="#d8d9dd"/>
+                        <!-- Right signpost -->
+                        <rect x="150" y="76" width="4" height="30" rx="2" fill="#d8d9dd"/>
+                        <rect x="157" y="76" width="4" height="30" rx="2" fill="#d8d9dd"/>
+                        <circle cx="164" cy="43" r="25" fill="#ffffff" stroke="#d8d9dd" stroke-width="3.5"/>
+                        <rect x="150" y="31" width="28" height="24" rx="4" fill="none" stroke="#d8d9dd" stroke-width="2.5"/>
+                        <circle cx="157" cy="38" r="2.2" fill="#d8d9dd"/>
+                        <path d="M153 50 L161 42 L166 47 L170 44 L175 50 Z" fill="#d8d9dd"/>
+                        <!-- Center gradient warning triangle -->
+                        <path d="M120 12 Q130 -4 140 12 L174 74 Q182 88 164 88 L96 88 Q78 88 86 74 Z" fill="#ffffff"/>
+                        <path d="M120 12 Q130 -4 140 12 L174 74 Q182 88 164 88 L96 88 Q78 88 86 74 Z" fill="none" stroke="url(#igWarnGrad)" stroke-width="9" stroke-linejoin="round"/>
+                        <rect x="125.5" y="29" width="9" height="32" rx="4.5" fill="#222326"/>
+                        <circle cx="130" cy="72" r="5" fill="#222326"/>
+                    </svg>
+                </div>
+                <h2 class="notice-title">Your Content Goes Against Our Community Guidelines</h2>
+                <p class="notice-desc">
+                    We removed your post content post because it goes our against our Community Guidelines on hate speech or symbols. if you post something  that goes againt our guidelines again, your account may be deleted including your post, archive, messages and followers.
+                </p>
+                <div class="notice-card">
+                    <div class="notice-thumb"></div>
+                    <div class="notice-card-rneta">
+                        <strong>Content removed for hate speech or symbols</strong>
+                        <span>Posted December 22 at 11:02 PM</span>
+                    </div>
+                </div>
+                <div class="notice-accordion">
+                    <div class="notice-acc-row">
+                        <span>Hate Speech Guidelines</span>
+                        <span>⌄</span>
+                    </div>
+                    <p class="notice-acc-text">
+                        When hate speech is being shared to chalange it or to raise awareness, we may allow it. In those instance, We ask that you express your intent.
+                    </p>
+                </div>
+                <button type="button" class="notice-primary-btn" onclick="nextNoticeStep()">Next</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="notice-step-2" class="notice-body" style="display:none;">
+                <h2 class="notice-title">Your Account May Be Deleted</h2>
+                <p class="notice-desc">
+                    Some of your privious content didn't follow our Community Guidelines.if you post something  that goes againt our guidelines again, your account may be deleted including your post, archive, messages and followers:
+                </p>
+                <div class="notice-list-item">
+                    <div class="notice-list-icon">🕒</div>
+                    <div>
+                        <strong>Post removed for hate speech or symbols</strong>
+                        <span>Posted December 22 11:02 PM</span>
+                    </div>
+                </div>
+                <div class="notice-list-item">
+                    <div class="notice-list-icon">📦</div>
+                    <div>
+                        <strong>Comment removed for bullying or harassment</strong>
+                        <span>Posted December 22 at 11:02</span>
+                    </div>
+                </div>
+                <button type="button" class="notice-primary-btn" onclick="finishNoticeFlow()">OK</button>
+            </div>
+
+            <!-- Done Screen -->
+            <div id="notice-done-screen" class="notice-body" style="display:none; justify-content:center; align-items:center; text-align:center;">
+                <h2 class="notice-title" style="font-size:1.8rem;">You are done</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="profile-overlay" class="overlay" style="display:none;">
+        <div class="login-card">
+            <h2 style="font-family: 'Playfair Display'; color: #1e272e; margin-bottom: 5px;">Edit Details</h2>
+            <p style="margin-top: 0; color: #666; font-size: 0.85rem;">Update your name and phone number</p>
+            <div class="input-group">
+                <input type="text" id="edit-cust-name" placeholder="Full Name" required>
+                <input type="tel" id="edit-cust-phone" placeholder="Phone Number" required>
+            </div>
+            <button class="login-btn" onclick="saveProfileChanges()">Save Changes</button>
+            <button onclick="closeProfileModal()" style="width:100%; margin-top:8px; padding:10px; background:#888; color:white; border:none; border-radius:8px; cursor:pointer;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="main-app" style="display:none;">
+        <nav>
+            <div class="nav-container">
+                <div class="logo">D'CAFE <span>PREMIUM</span></div>
+                <div class="nav-links">
+                    <span id="welcome-msg" style="font-weight: 600; color: #555; display:flex; align-items:center; gap:5px;"></span>
+                    <div class="btn-group">
+                        <button class="nav-btn" onclick="showSection('home')">Home</button>
+                        <button class="nav-btn my-order-btn" onclick="showMyOrders()">
+                            My Order <span id="status-dot" class="dot"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero-banner">
+            <div class="banner-content">
+                <h1>Swaad Jo Dil Jeet Le</h1>
+                <p>Pure Veg & Non-Veg Premium Delicacies</p>
+            </div>
+        </header>
+
+        <section id="home-section" class="active-section">
+            <div class="main-categories">
+                <button class="cat-main-btn" onclick="fetchMenu()">🍽️ All</button>
+                <button class="cat-main-btn" onclick="filterByMainCat('Fast Food')">🍔 Fast Food</button>
+                <button class="cat-main-btn" onclick="filterByMainCat('Traditional Food')">🍛 Traditional</button>
+                <button class="cat-main-btn" onclick="filterByMainCat('Drinks')">🥤 Drinks</button>
+            </div>
+
+            <div id="sub-category-bar" class="sub-bar"></div>
+
+            <div class="main-layout">
+                <div id="menu-grid" class="menu-grid"></div>
+
+                <div class="cart-card">
+                    <h3>🛒 Your Order</h3>
+                    <div id="cart-items" class="cart-items-scroll"></div>
+                    <div class="cart-footer">
+                        <div class="order-mode">
+                            <label><input type="radio" name="orderMode" value="Dine-in" checked> Dine-in</label>
+                            <label><input type="radio" name="orderMode" value="Parcel"> Parcel</label>
+                        </div>
+
+                        <div class="special-note-container" style="margin: 12px 0;">
+                            <textarea id="order-note" placeholder="Add any special instruction..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; resize: none; font-family: 'Poppins', sans-serif; font-size: 0.8rem; box-sizing: border-box; height: 60px;"></textarea>
+                        </div>
+
+                        <div class="total-row">Total: <span>₹<span id="grand-total">0</span></span></div>
+                        <button id="place-order-btn" class="checkout-btn" onclick="placeOrder()">Order Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer (Restaurant & Creator Details) -->
+            <footer class="site-footer">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h4>📍 Restaurant Details</h4>
+                        <p><strong>D'CAFE Premium</strong></p>
+                        <p><em>Restaurant details will be updated soon...</em></p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>💻 Website Developer</h4>
+                        <p><strong>Designed & Developed By:</strong> Dipanshu</p>
+                        <p><strong>Contact / WhatsApp:</strong> <a href="tel:9305736490" class="creator-link">+91 9305736490</a></p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 D'CAFE Premium. All rights reserved.</p>
+                </div>
+            </footer>
+        </section>
+
+        <section id="user-orders-section" style="display:none; padding: 20px 5%;">
+            <div class="admin-card">
+                <h3>My Recent Orders</h3>
+                <div id="my-orders-list"></div>
+                <button class="cat-main-btn" onclick="showSection('home')" style="margin-top:20px;">Back to Menu</button>
+            </div>
+        </section>
+
+        <section id="admin-section" style="display:none; padding: 20px 5%;">
+            <!-- Website Status Control Card -->
+            <div class="admin-card" style="margin-bottom:20px; background:#fff3cd; border:1px solid #ffeba2;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <strong style="font-size:1rem;">🔴/🟢 Website Store Status:</strong>
+                        <p style="margin:2px 0 0 0; font-size:0.8rem; color:#666;">Turn OFF to stop accepting new orders from customers.</p>
+                    </div>
+                    <div>
+                        <button id="store-toggle-btn" onclick="toggleStoreStatus()" style="padding:10px 20px; border-radius:20px; border:none; font-weight:bold; cursor:pointer; color:white; background:#2ecc71;">Website is ONLINE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-container">
+                <button id="tab-btn-products" class="tab-btn active" onclick="switchAdminTab('products')">📦 Manage Products</button>
+                <button id="tab-btn-orders" class="tab-btn" onclick="switchAdminTab('orders')">🛒 Customer Orders</button>
+            </div>
+
+            <!-- Tab 1: Manage Products -->
+            <div id="admin-products-tab">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3 id="product-form-title">Product Details</h3>
+                        <input type="hidden" id="edit-food-id">
+                        <div class="form-group">
+                            <input type="text" id="food-name" class="styled-input" placeholder="Item Name">
+                            <input type="number" id="food-price" class="styled-input" placeholder="Price (₹)">
+                        </div>
+                        <textarea id="food-desc" class="styled-input" placeholder="Item Description..." style="height:60px; resize:none;"></textarea>
+                        <div class="form-group">
+                            <select id="main-cat-select" class="styled-input" onchange="updateAdminSubOptions()">
+                                <option value="">Select Category</option>
+                                <option value="Fast Food">Fast Food</option>
+                                <option value="Traditional Food">Traditional Food</option>
+                                <option value="Drinks">Drinks</option>
+                            </select>
+                            <select id="sub-cat-select" class="styled-input"></select>
+                        </div>
+                        <input type="file" id="food-img" class="styled-input" accept="image/*">
+
+                        <div style="margin-top: 15px;">
+                            <button id="save-item-btn" class="checkout-btn" style="margin-top:0;" onclick="saveNewItem()">Upload Item</button>
+                            <button id="cancel-edit-btn" onclick="resetProductForm()" style="display:none; background:#888; color:white; border:none; padding:10px 15px; border-radius:20px; cursor:pointer; margin-top:8px; width:100%;">Cancel Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>📋 Menu Inventory List</h3>
+                        <div id="admin-menu-list" style="max-height: 400px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Orders Management -->
+            <div id="admin-orders-tab" style="display:none;">
+                <div class="admin-card">
+                    <h3>🟢 Logged-In Customers</h3>
+                    <div id="admin-logged-customers" style="margin-bottom: 18px;"></div>
+
+                    <h3>🛒 Live Orders & Verification</h3>
+                    <div id="admin-orders"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
